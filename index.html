@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Human Characters Animation</title>
+
+<style>
+  body {
+    background: #e8efff;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .scene {
+    display: flex;
+    gap: 220px;
+    position: relative;
+  }
+
+  /*************** MOM (standing) *****************/
+  .mom {
+    position: relative;
+    width: 140px;
+    height: 330px;
+    animation: momShake 0.35s infinite;
+  }
+
+  /* Head (human-shaped) */
+  .mom .head {
+    width: 80px;
+    height: 90px;
+    background: #ffddc7;
+    border-radius: 40px;
+    margin: 0 auto;
+    position: relative;
+    border: 2px solid #000;
+  }
+
+  /* Eyes (human-like) */
+  .mom .eye {
+    width: 14px;
+    height: 20px;
+    background: #000;
+    border-radius: 50% 50% 40% 40%;
+    position: absolute;
+    top: 30px;
+  }
+  .mom .eye.left { left: 18px; }
+  .mom .eye.right { right: 18px; }
+
+  /* Nose */
+  .mom .nose {
+    width: 6px;
+    height: 14px;
+    background: #cc9e88;
+    position: absolute;
+    top: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 3px;
+  }
+
+  /* Mouth (neutral but human-like) */
+  .mom .mouth {
+    width: 36px;
+    height: 8px;
+    background: #b44;
+    border-radius: 10px;
+    position: absolute;
+    top: 68px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* Body */
+  .mom .body {
+    width: 60px;
+    height: 150px;
+    background: #ff5c5c;
+    margin: 10px auto;
+    border-radius: 12px;
+  }
+
+  /* Arms */
+  .mom .arm {
+    width: 90px;
+    height: 12px;
+    background: #222;
+    position: absolute;
+    top: 150px;
+    border-radius: 6px;
+  }
+  .mom .arm.left { left: -70px; }
+  .mom .arm.right { right: -70px; }
+
+  /* Legs */
+  .mom .leg {
+    width: 16px;
+    height: 90px;
+    background: #222;
+    position: absolute;
+    bottom: 0;
+    border-radius: 6px;
+  }
+  .mom .leg.left { left: 40px; }
+  .mom .leg.right { right: 40px; }
+
+  @keyframes momShake {
+    0%   { transform: translateX(-4px); }
+    50%  { transform: translateX(4px); }
+    100% { transform: translateX(-4px); }
+  }
+
+  /* Mom speech */
+  .speech-mom {
+    position: absolute;
+    left: -160px;
+    bottom: -110px;
+    background: white;
+    padding: 12px 18px;
+    border-radius: 15px;
+    border: 2px solid #ff4d4d;
+    font-size: 20px;
+    animation: momShake 0.35s infinite;
+  }
+
+  /* Anger bubble */
+  .anger {
+    position: absolute;
+    left: 40px;
+    top: -40px;
+    width: 50px;
+    height: 50px;
+    background: red;
+    border-radius: 12px;
+    animation: angerBounce 0.7s infinite alternate;
+  }
+
+  @keyframes angerBounce {
+    0%   { transform: translateY(0); }
+    100% { transform: translateY(-20px); }
+  }
+
+  /*************** CHILD (sitting) *****************/
+  .child {
+    position: relative;
+    width: 140px;
+    height: 260px;
+    animation: kidShake 0.8s infinite;
+  }
+
+  /* Head */
+  .child .head {
+    width: 70px;
+    height: 80px;
+    background: #ffddc7;
+    border-radius: 40px;
+    margin: 0 auto;
+    position: relative;
+    border: 2px solid #000;
+  }
+
+  /* Human eyes */
+  .child .eye {
+    width: 12px;
+    height: 18px;
+    background: #000;
+    border-radius: 50% 50% 40% 40%;
+    position: absolute;
+    top: 28px;
+  }
+  .child .eye.left { left: 16px; }
+  .child .eye.right { right: 16px; }
+
+  /* Nose */
+  .child .nose {
+    width: 5px;
+    height: 12px;
+    background: #cc9e88;
+    top: 48px;
+    left: 50%;
+    border-radius: 3px;
+    transform: translateX(-50%);
+    position: absolute;
+  }
+
+  /* Mouth */
+  .child .mouth {
+    width: 26px;
+    height: 6px;
+    background: #333;
+    border-radius: 8px;
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* Body */
+  .child .body {
+    width: 50px;
+    height: 110px;
+    background: #6fa3ff;
+    margin: 10px auto;
+    border-radius: 12px;
+  }
+
+  /* Legs (sitting) */
+  .child .leg {
+    width: 60px;
+    height: 12px;
+    background: #222;
+    position: absolute;
+    bottom: 70px;
+    border-radius: 6px;
+  }
+  .child .leg.left { left: -10px; }
+  .child .leg.right { right: -10px; }
+
+  /* Chair */
+  .child .chair-seat {
+    width: 130px;
+    height: 15px;
+    background: #444;
+    position: absolute;
+    bottom: 55px;
+    left: 5px;
+  }
+
+  .child .chair-back {
+    width: 15px;
+    height: 105px;
+    background: #444;
+    position: absolute;
+    bottom: 55px;
+    left: 5px;
+  }
+
+  @keyframes kidShake {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(6px); }
+    100% { transform: translateY(0); }
+  }
+
+  /* Child speech */
+  .speech-child {
+    position: absolute;
+    right: -160px;
+    bottom: -90px;
+    background: white;
+    padding: 12px 18px;
+    border-radius: 15px;
+    border: 2px solid #666;
+    font-size: 20px;
+    animation: kidShake 0.8s infinite;
+  }
+
+</style>
+</head>
+
+<body>
+<div class="scene">
+
+  <!-- MOM -->
+  <div class="mom">
+    <div class="head">
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="nose"></div>
+      <div class="mouth"></div>
+    </div>
+    <div class="body"></div>
+    <div class="arm left"></div>
+    <div class="arm right"></div>
+    <div class="leg left"></div>
+    <div class="leg right"></div>
+  </div>
+
+  <div class="anger"></div>
+
+  <div class="speech-mom">“You didn’t do your homework?!”</div>
+
+  <!-- CHILD -->
+  <div class="child">
+    <div class="head">
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="nose"></div>
+      <div class="mouth"></div>
+    </div>
+    <div class="body"></div>
+    <div class="leg left"></div>
+    <div class="leg right"></div>
+    <div class="chair-seat"></div>
+    <div class="chair-back"></div>
+  </div>
+
+  <div class="speech-child">“S-sorry…”</div>
+
+</div>
+</body>
+</html>
